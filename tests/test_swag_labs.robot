@@ -5,7 +5,7 @@ Suite Setup     Open Swag Labs Page
 Suite Teardown  Close All Browsers
 
 *** Variables ***
-${URL}        https://tasneemroza.github.io/robot-testing-project/
+${URL}        https://tasneemroza.github.io/robot-testing-project/swag_labs.html
 ${BROWSER}    chrome
 
 *** Test Cases ***
