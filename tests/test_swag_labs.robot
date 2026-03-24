@@ -23,16 +23,11 @@ Swag Labs Full Purchase Flow Test
 *** Keywords ***
 
 Start Server And Open Browser
-    ${server}=    Start Process    python    -m    http.server    5500
-    ...    cwd=D:/robot-testing-project/docs
-    ...    alias=http_server
-    Sleep    3s
     Open Browser    ${URL}    ${BROWSER}
     Maximize Browser Window
     Set Selenium Speed    0.5s
     Set Selenium Timeout    10s
     Wait Until Page Contains Element    tag:body    10s
-    Capture Page Screenshot    D:/robot-testing-project/after_open.png
 
 Stop Server And Close Browsers
     Close All Browsers
