@@ -5,7 +5,7 @@ Suite Setup     Start Server And Open Browser
 Suite Teardown  Stop Server And Close Browsers
 
 *** Variables ***
-${URL}        http://127.0.0.1:5500/docs/swag_labs.html
+${URL}        https://tasneemroza.github.io/robot-testing-project/
 ${BROWSER}    chrome
 
 *** Test Cases ***
