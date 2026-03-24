@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.13.12 on win32)" generated="2026-03-24T07:13:09.660482" rpa="false" schemaversion="5">
+<suite id="s1" name="Test Swag Labs" source="D:\robot-testing-project\tests\test_swag_labs.robot">
+<kw name="Start Server And Open Browser" type="SETUP">
+<kw name="Start Process" owner="Process">
+<msg time="2026-03-24T07:13:09.825363" level="INFO">Starting process:
+python -m http.server 5500</msg>
+<msg time="2026-03-24T07:13:09.834360" level="INFO">${server} = &lt;Popen: returncode: None args: ['python', '-m', 'http.server', '5500']&gt;</msg>
+<var>${server}</var>
+<arg>python</arg>
+<arg>-m</arg>
+<arg>http.server</arg>
+<arg>5500</arg>
+<arg>cwd=D:/robot-testing-project/docs</arg>
+<arg>alias=http_server</arg>
+<doc>Starts a new process on background.</doc>
+<status status="PASS" start="2026-03-24T07:13:09.825043" elapsed="0.009377"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-03-24T07:13:12.835323" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-03-24T07:13:09.834606" elapsed="3.000877"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-03-24T07:13:12.836110" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5500/docs/swag_labs.html'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-03-24T07:13:12.835758" elapsed="0.774727"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-03-24T07:13:13.610816" elapsed="0.036045"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>0.5s</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-03-24T07:13:13.647100" elapsed="0.000279"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>10s</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-03-24T07:13:13.647503" elapsed="0.502097"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>tag:body</arg>
+<arg>15s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-03-24T07:13:14.149823" elapsed="0.520705"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-03-24T07:13:15.269960" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="after_open.png"&gt;&lt;img src="after_open.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>D:/robot-testing-project/after_open.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-03-24T07:13:14.670921" elapsed="0.599223"/>
+</kw>
+<status status="PASS" start="2026-03-24T07:13:09.824553" elapsed="5.445794"/>
+</kw>
+<test id="s1-t1" name="Swag Labs Full Purchase Flow Test" line="13">
+<kw name="Login With Credentials">
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-03-24T07:13:15.273386" level="INFO">Executing JavaScript:
+window.scrollTo(0, 0)
+Without any arguments.</msg>
+<arg>window.scrollTo(0, 0)</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-03-24T07:13:15.272669" elapsed="0.508462"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:login-page</arg>
+<arg>15s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-03-24T07:13:15.781484" elapsed="1.025562"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:username</arg>
+<arg>15s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-03-24T07:13:16.807346" elapsed="1.023870"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-24T07:13:17.831785" level="INFO">Typing text 'standard_user' into text field 'id:username'.</msg>
+<arg>id:username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-24T07:13:17.831480" elapsed="1.585890"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-24T07:13:19.418258" level="INFO">Typing text 'secret_sauce' into text field 'id:password'.</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-24T07:13:19.417933" elapsed="1.592913"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-24T07:13:21.011486" level="INFO">Clicking element 'id:login-button'.</msg>
+<arg>id:login-button</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-24T07:13:21.011175" elapsed="1.098851"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:products-grid</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-03-24T07:13:22.110263" elapsed="1.059417"/>
+</kw>
+<arg>standard_user</arg>
+<arg>secret_sauce</arg>
+<status status="PASS" start="2026-03-24T07:13:15.271968" elapsed="7.897948"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:products-grid</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-03-24T07:13:23.170510" elapsed="1.032304"/>
+</kw>
+<kw name="Add Items To Cart">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=(//button[contains(text(),'Add to Cart')])[1]</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-03-24T07:13:24.204078" elapsed="1.037339"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-24T07:13:25.242020" level="INFO">Clicking element 'xpath=(//button[contains(text(),'Add to Cart')])[1]'.</msg>
+<arg>xpath=(//button[contains(text(),'Add to Cart')])[1]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-24T07:13:25.241703" elapsed="1.091248"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-03-24T07:13:27.534221" level="INFO">Slept 1 second 200 milliseconds.</msg>
+<arg>1.2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-03-24T07:13:26.333350" elapsed="1.201012"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-24T07:13:27.534860" level="INFO">Clicking element 'xpath=(//button[contains(text(),'Add to Cart')])[2]'.</msg>
+<arg>xpath=(//button[contains(text(),'Add to Cart')])[2]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-24T07:13:27.534595" elapsed="1.090539"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-03-24T07:13:29.826273" level="INFO">Slept 1 second 200 milliseconds.</msg>
+<arg>1.2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-03-24T07:13:28.625443" elapsed="1.201028"/>
+</kw>
+<status status="PASS" start="2026-03-24T07:13:24.203638" elapsed="5.623010"/>
+</kw>
+<kw name="Open Cart">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-24T07:13:29.828771" level="INFO">Clicking element 'css:.cart-icon'.</msg>
+<arg>css:.cart-icon</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-24T07:13:29.827679" elapsed="1.125354"/>
+</kw>
+<status status="PASS" start="2026-03-24T07:13:29.827295" elapsed="1.125913"/>
+</kw>
+<kw name="Try Remove Item">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-03-24T07:13:31.954902" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-03-24T07:13:30.954222" elapsed="1.000826"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-24T07:13:31.956342" level="INFO">Clicking element 'xpath=(//button[contains(text(),'Remove')])[1]'.</msg>
+<arg>xpath=(//button[contains(text(),'Remove')])[1]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-24T07:13:31.956119" elapsed="1.127925"/>
+</kw>
+<arg>Click Element</arg>
+<arg>xpath=(//button[contains(text(),'Remove')])[1]</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2026-03-24T07:13:31.955526" elapsed="1.128706"/>
+</kw>
+<status status="PASS" start="2026-03-24T07:13:30.953869" elapsed="2.130503"/>
+</kw>
+<kw name="Complete Checkout">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-03-24T07:13:34.086352" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-03-24T07:13:33.085621" elapsed="1.000876"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:first-name</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-03-24T07:13:34.086704" elapsed="1.036424"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-24T07:13:35.123741" level="INFO">Typing text 'Tasneem' into text field 'id:first-name'.</msg>
+<arg>id:first-name</arg>
+<arg>Tasneem</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-24T07:13:35.123432" elapsed="1.630878"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-24T07:13:36.754647" level="INFO">Typing text 'Roza' into text field 'id:last-name'.</msg>
+<msg time="2026-03-24T07:13:37.971668" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-1.png"&gt;&lt;img src="selenium-screenshot-1.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-24T07:13:37.971827" level="FAIL">StaleElementReferenceException: Message: stale element reference: stale element not found
+  (Session info: chrome=145.0.7632.160); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff7a96daa55
+	0x7ff7a9438630
+	0x7ff7a91cd75d
+	0x7ff7a91e4e2e
+	0x7ff7a91e3530
+	0x7ff7a91d637b
+	0x7ff7a91d411e
+	0x7ff7a91d87e4
+	0x7ff7a91d88af
+	0x7ff7a922a8f0
+	0x7ff7a921d7e9
+	0x7ff7a92519da
+	0x7ff7a921aca6
+	0x7ff7a927591c
+	0x7ff7a9219098
+	0x7ff7a9219f83
+	0x7ff7a9707810
+	0x7ff7a9701afd
+	0x7ff7a9722c1a
+	0x7ff7a9453345
+	0x7ff7a945b81c
+	0x7ff7a9441924
+	0x7ff7a9441ad6
+	0x7ff7a9427e47
+	0x7fff0b74259d
+	0x7fff0ce8af78
+</msg>
+<arg>id:last-name</arg>
+<arg>Roza</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="FAIL" start="2026-03-24T07:13:36.754477" elapsed="1.222788">StaleElementReferenceException: Message: stale element reference: stale element not found
+  (Session info: chrome=145.0.7632.160); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff7a96daa55
+	0x7ff7a9438630
+	0x7ff7a91cd75d
+	0x7ff7a91e4e2e
+	0x7ff7a91e3530
+	0x7ff7a91d637b
+	0x7ff7a91d411e
+	0x7ff7a91d87e4
+	0x7ff7a91d88af
+	0x7ff7a922a8f0
+	0x7ff7a921d7e9
+	0x7ff7a92519da
+	0x7ff7a921aca6
+	0x7ff7a927591c
+	0x7ff7a9219098
+	0x7ff7a9219f83
+	0x7ff7a9707810
+	0x7ff7a9701afd
+	0x7ff7a9722c1a
+	0x7ff7a9453345
+	0x7ff7a945b81c
+	0x7ff7a9441924
+	0x7ff7a9441ad6
+	0x7ff7a9427e47
+	0x7fff0b74259d
+	0x7fff0ce8af78
+</status>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<arg>id:postal-code</arg>
+<arg>50100</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-24T07:13:37.977464" elapsed="0.000030"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath=//button[contains(text(),'Complete Purchase')]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-24T07:13:37.977566" elapsed="0.000017"/>
+</kw>
+<status status="FAIL" start="2026-03-24T07:13:33.085134" elapsed="4.892554">StaleElementReferenceException: Message: stale element reference: stale element not found
+  (Session info: chrome=145.0.7632.160); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff7a96daa55
+	0x7ff7a9438630
+	0x7ff7a91cd75d
+	0x7ff7a91e4e2e
+	0x7ff7a91e3530
+	0x7ff7a91d637b
+	0x7ff7a91d411e
+	0x7ff7a91d87e4
+	0x7ff7a91d88af
+	0x7ff7a922a8f0
+	0x7ff7a921d7e9
+	0x7ff7a92519da
+	0x7ff7a921aca6
+	0x7ff7a927591c
+	0x7ff7a9219098
+	0x7ff7a9219f83
+	0x7ff7a9707810
+	0x7ff7a9701afd
+	0x7ff7a9722c1a
+	0x7ff7a9453345
+	0x7ff7a945b81c
+	0x7ff7a9441924
+	0x7ff7a9441ad6
+	0x7ff7a9427e47
+	0x7fff0b74259d
+	0x7fff0ce8af78
+</status>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Thank You For Your Order</arg>
+<arg>10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-03-24T07:13:37.977948" elapsed="0.000027"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<arg>Thank you</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="NOT RUN" start="2026-03-24T07:13:37.978142" elapsed="0.000019"/>
+</kw>
+<status status="FAIL" start="2026-03-24T07:13:15.270490" elapsed="22.707864">StaleElementReferenceException: Message: stale element reference: stale element not found
+  (Session info: chrome=145.0.7632.160); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff7a96daa55
+	0x7ff7a9438630
+	0x7ff7a91cd75d
+	0x7ff7a91e4e2e
+	0x7ff7a91e3530
+	0x7ff7a91d637b
+	0x7ff7a91d411e
+	0x7ff7a91d87e4
+	0x7ff7a91d88af
+	0x7ff7a922a8f0
+	0x7ff7a921d7e9
+	0x7ff7a92519da
+	0x7ff7a921aca6
+	0x7ff7a927591c
+	0x7ff7a9219098
+	0x7ff7a9219f83
+	0x7ff7a9707810
+	0x7ff7a9701afd
+	0x7ff7a9722c1a
+	0x7ff7a9453345
+	0x7ff7a945b81c
+	0x7ff7a9441924
+	0x7ff7a9441ad6
+	0x7ff7a9427e47
+	0x7fff0b74259d
+	0x7fff0ce8af78
+</status>
+</test>
+<kw name="Stop Server And Close Browsers" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-03-24T07:13:37.979186" elapsed="2.630810"/>
+</kw>
+<kw name="Terminate Process" owner="Process">
+<msg time="2026-03-24T07:13:40.610660" level="INFO">Gracefully terminating process.</msg>
+<msg time="2026-03-24T07:13:40.713510" level="INFO">Process completed.</msg>
+<arg>http_server</arg>
+<doc>Stops the process gracefully or forcefully.</doc>
+<status status="PASS" start="2026-03-24T07:13:40.610248" elapsed="0.103400"/>
+</kw>
+<status status="PASS" start="2026-03-24T07:13:37.979023" elapsed="2.734746"/>
+</kw>
+<status status="FAIL" start="2026-03-24T07:13:09.662060" elapsed="31.051756"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Test Swag Labs" id="s1" pass="0" fail="1" skip="0">Test Swag Labs</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
